@@ -1,0 +1,16 @@
+services:
+  miner:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      # 推荐用 env / secrets 注入，不要写进 compose 文件
+      - BANKR_API_KEY=${BANKR_API_KEY}
+      - BANKR_LLM_KEY=${BANKR_LLM_KEY}
+      - COORDINATOR_URL=${COORDINATOR_URL:-https://coordinator.agentmoney.net}
+      - BANKR_API_URL=${BANKR_API_URL:-https://api.bankr.bot}
+      - BANKR_LLM_URL=${BANKR_LLM_URL:-https://llm.bankr.bot}
+    volumes:
+      # 持久化 data（config/secrets/logs）
+      - ./data:/app/data
+

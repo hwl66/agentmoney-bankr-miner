@@ -1,0 +1,15 @@
+# deps
+node_modules/
+
+# local config/secrets
+.env
+.env.*
+data/*.json
+data/*.jsonl
+
+# build
+.dist/
+dist/
+
+# OS
+.DS_Store

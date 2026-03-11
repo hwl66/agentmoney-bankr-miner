@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentMoney BOTCOIN Miner (Bankr LLM)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <header class="header">
+      <div class="title">
+        <div class="h1">AgentMoney BOTCOIN Miner</div>
+        <div class="sub">Bankr LLM Gateway · 非监护性 · 即插即用</div>
+      </div>
+      <div class="pill" id="pill-state">loading…</div>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <h2>密钥</h2>
+        <div class="grid">
+          <label class="field">
+            <div class="label">BANKR_API_KEY</div>
+            <input id="bankrApiKey" placeholder="bk_..." autocomplete="off" />
+          </label>
+          <label class="field">
+            <div class="label">BANKR_LLM_KEY (可选)</div>
+            <input id="bankrLlmKey" placeholder="留空则使用 BANKR_API_KEY" autocomplete="off" />
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn" id="btn-save-secrets">保存密钥到本地</button>
+          <div class="hint" id="secrets-hint"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>LLM 网关</h2>
+        <div class="grid">
+          <label class="field">
+            <div class="label">模型</div>
+            <select id="model"></select>
+          </label>
+          <label class="field">
+            <div class="label">Credits 最低余额 (USD)</div>
+            <input id="minBalanceUsd" type="number" step="0.1" />
+          </label>
+          <label class="field">
+            <div class="label">自动补充金额 (USD)</div>
+            <input id="topupAmountUsd" type="number" step="1" />
+          </label>
+          <label class="field">
+            <div class="label">补充资金来源</div>
+            <select id="topupSource">
+              <option value="auto">auto (默认 USDC，失败再试 ETH)</option>
+              <option value="USDC">USDC</option>
+              <option value="ETH">ETH</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="btn-refresh-models">刷新模型列表</button>
+          <button class="btn" id="btn-refresh-credits">查询 credits</button>
+          <button class="btn" id="btn-topup">立即补充 credits</button>
+          <div class="hint" id="llm-hint"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>挖矿设置</h2>
+        <div class="grid">
+          <label class="field">
+            <div class="label">COORDINATOR_URL</div>
+            <input id="coordinatorUrl" />
+          </label>
+          <label class="field">
+            <div class="label">Stake 目标 (BOTCOIN)</div>
+            <select id="stakeTargetTokens">
+              <option value="25000000">25,000,000 (1 credit/solve)</option>
+              <option value="50000000">50,000,000 (2 credits/solve)</option>
+              <option value="100000000">100,000,000 (3 credits/solve)</option>
+            </select>
+          </label>
+          <label class="field">
+            <div class="label">循环间隔 (ms)</div>
+            <input id="loopDelayMs" type="number" step="50" />
+          </label>
+          <label class="field">
+            <div class="label">最大连续失败次数</div>
+            <input id="maxConsecutiveFails" type="number" step="1" />
+          </label>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="btn-save-config">保存配置</button>
+          <button class="btn" id="btn-wallet">查看钱包/余额</button>
+          <button class="btn" id="btn-stake">Stake</button>
+          <button class="btn primary" id="btn-start">Start</button>
+          <button class="btn danger" id="btn-stop">Stop</button>
+          <div class="hint" id="miner-hint"></div>
+        </div>
+
+        <div class="wallet" id="wallet-box">
+          <div class="kv"><span>Miner</span><code id="wallet-miner">-</code></div>
+          <div class="kv"><span>Base ETH</span><code id="wallet-eth">-</code></div>
+          <div class="kv"><span>BOTCOIN</span><code id="wallet-botcoin">-</code></div>
+          <div class="kv"><span>USDC</span><code id="wallet-usdc">-</code></div>
+        </div>
+      </section>
+
+      <section class="panel logs">
+        <h2>输出 / Logs</h2>
+        <div class="logbox" id="logbox"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
+
